@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAMOA STUDIO — Jonli AI Ofis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- CHAP TOMON: JONLI OFIS VA PERSONAJLAR -->
+    <section class="office-pane">
+      <div class="office-topbar">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="hudStatusText">Holat: Jamoa jonli suhbatga tayyor</span>
+        </div>
+
+        <div class="voice-controls">
+          <button type="button" id="voiceSwitchBtn" class="hud-pill active">🔊 Ovoz: Aniq rejim</button>
+          <button type="button" id="voiceSampleBtn" class="hud-pill">🎙 Ovoz testi</button>
+          <label class="speed-box">
+            <span>Tezlik:</span>
+            <input type="range" id="speedSlider" min="0.7" max="1.3" step="0.02" value="0.92" />
+            <span id="speedValueText">0.92x</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="officeDesks" class="desks-grid"></div>
+    </section>
+
+    <!-- O'NG BURCHAK PANEL: MULOQOT VA YASHIRIN SKILLAR -->
+    <aside class="right-corner-panel">
+      <div class="panel-header">
+        <div class="brand-wrap">
+          <button type="button" id="adminFlag" class="admin-trigger-btn" title="7 marta tez bosing (kod: 2012)">ADMIN</button>
+          <span class="brand-dot"></span>
+          <strong id="secretLogoTrigger" class="brand-title">JAMOA STUDIO</strong>
+        </div>
+        <span id="activeFocusPill" class="focus-pill">🌐 Umumiy Jamoa</span>
+      </div>
+
+      <nav class="studio-tabs" aria-label="Bo'limlar">
+        <button type="button" class="studio-tab active" data-view="viewChat">Muloqot</button>
+        <button type="button" id="skillsTabBtn" class="studio-tab hidden" data-view="viewSkills">Skillar</button>
+      </nav>
+
+      <!-- MULOQOT -->
+      <div id="viewChat" class="studio-view active">
+        <div class="quick-actions">
+          <button type="button" class="qa-card" data-agent="developer" data-prompt="Zamonaviy landing sahifa uchun HTML va CSS kod yozib ber.">💻 Dasturchi: Sayt yaratish</button>
+          <button type="button" class="qa-card" data-agent="designer" data-prompt="Breand uchun tiniq va zamonaviy vizual uslub taklif qil.">🎨 Dizayner: Tiniq rasm va dizayn</button>
+          <button type="button" class="qa-card" data-agent="scriptwriter" data-prompt="30 soniyalik qisqa video uchun kuchli ssenariy tuz.">✍️ Ssenarist: Video ssenariy</button>
+          <button type="button" class="qa-card" data-agent="all" data-prompt="Yangi AI loyihani tez boshlash uchun qisqa reja ber.">⚡ Jamoa: Tezkor start rejasi</button>
+        </div>
+
+        <div id="conversationBox" class="conversation-box"></div>
+
+        <form id="messageForm" class="chat-composer">
+          <div class="composer-top">
+            <select id="recipientSelect" class="recipient-select">
+              <option value="all">🌐 Butun Jamoa (Yo'nalish bo'yicha)</option>
+              <option value="developer">💻 Dasturchi</option>
+              <option value="designer">🎨 Dizayner</option>
+              <option value="scriptwriter">✍️ Ssenarist</option>
+              <option value="strategist">🧭 Strateg</option>
+              <option value="targetologist">🎯 Targetolog</option>
+            </select>
+            <button type="button" id="clearChatHistoryBtn" class="mini-ghost-btn">Tozalash</button>
+          </div>
+
+          <div class="composer-row">
+            <input
+              type="text"
+              id="chatInput"
+              class="chat-input"
+              placeholder="Savol bering yoki vazifa yozing..."
+              autocomplete="off"
+            />
+            <button type="submit" class="send-btn">Yuborish</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SKILLAR (ADMIN 7 MARTA BOSILGANDA OCHILADI) -->
+      <div id="viewSkills" class="studio-view hidden">
+        <div class="skills-head">
+          <div>
+            <h3>Skillar Bazasi</h3>
+            <p class="muted-text">Hammasiga 1 tada yoki bitta mutaxassisga skill biriktiring.</p>
+          </div>
+          <div class="admin-actions">
+            <button type="button" id="exitAdminModeBtn" class="red-pill">Chiqish</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <button type="button" class="filter-pill active" data-filter="all">Barchasi</button>
+          <button type="button" class="filter-pill" data-filter="global">Umumiy</button>
+          <button type="button" class="filter-pill" data-filter="single">Mutaxassisga</button>
+        </div>
+
+        <div id="adminSkillZone" class="admin-box hidden">
+          <h4>⚡ Admin: Yangi Skill Qo'shish</h4>
+          <form id="newSkillForm" class="skill-form">
+            <label>
+              Berish usuli:
+              <select id="skillTypeSelect">
+                <option value="single">🎯 Alohida 1 ta agentga</option>
+                <option value="global">🌐 Hammasiga 1 tada</option>
+              </select>
+            </label>
+
+            <label id="agentPickerRow">
+              Qaysi agentga beriladi:
+              <select id="skillOwnerSelect">
+                <option value="developer">💻 Dasturchi</option>
+                <option value="designer">🎨 Dizayner</option>
+                <option value="scriptwriter">✍️ Ssenarist</option>
+                <option value="strategist">🧭 Strateg</option>
+                <option value="targetologist">🎯 Targetolog</option>
+              </select>
+            </label>
+
+            <label>
+              Skill nomi:
+              <input type="text" id="skillNameField" placeholder="Masalan: Tez kod yozish" required />
+            </label>
+
+            <label>
+              Kalit so'zlar (vergul bilan):
+              <input type="text" id="skillTagsField" placeholder="kod, sayt, dizayn" />
+            </label>
+
+            <label>
+              Yo'riqnoma:
+              <textarea id="skillGuideField" rows="2" placeholder="Qanday ishlashini yozing..." required></textarea>
+            </label>
+
+            <button type="submit" class="send-btn">Saqlash</button>
+          </form>
+        </div>
+
+        <div id="skillsGridList" class="skills-grid"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
